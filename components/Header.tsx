@@ -4,9 +4,10 @@ import { NAV_ITEMS } from '../constants';
 
 interface HeaderProps {
   onOpenModal: (modal: string) => void;
+  onOpenPDFUpload?: () => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
+const Header: React.FC<HeaderProps> = ({ onOpenModal, onOpenPDFUpload }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -49,6 +50,20 @@ const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
 
         {/* Right Side Actions */}
         <div className="hidden lg:flex items-center gap-4">
+          {onOpenPDFUpload && (
+            <button 
+              onClick={onOpenPDFUpload}
+              className="flex items-center gap-2 text-green-600 hover:text-green-700 font-medium border border-green-200 px-4 py-2 rounded-lg hover:bg-green-50 transition-colors"
+              title="Upload Japanese Learning PDFs"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Upload PDFs</span>
+            </button>
+          )}
           <button 
             onClick={() => onOpenModal('login')}
             className="flex items-center gap-2 text-slate-600 hover:text-blue-600 font-medium"
@@ -88,6 +103,14 @@ const Header: React.FC<HeaderProps> = ({ onOpenModal }) => {
               </a>
             ))}
             <div className="flex flex-col gap-3 mt-4">
+              {onOpenPDFUpload && (
+                <button 
+                  onClick={() => { setIsMobileMenuOpen(false); onOpenPDFUpload(); }}
+                  className="w-full py-3 border-2 border-green-600 text-green-600 rounded-lg font-medium hover:bg-green-50"
+                >
+                  📄 Upload PDFs
+                </button>
+              )}
               <button 
                 onClick={() => { setIsMobileMenuOpen(false); onOpenModal('login'); }}
                 className="w-full py-3 border rounded-lg text-slate-600 font-medium"

@@ -23,6 +23,8 @@ import { ai } from './lib/ai';
 import { db } from './lib/database';
 import { Sparkles, Loader2 } from 'lucide-react';
 import './lib/knowledgeBase'; // Initialize knowledge base
+import './lib/loadDefaultPDFs'; // Load default Japanese learning PDFs
+import './lib/japaneseElderlyCareKnowledge'; // Load Japanese elderly care knowledge
 
 // Initialize database connection
 if (typeof window !== 'undefined') {
@@ -40,6 +42,13 @@ function App() {
   const [showUserDashboard, setShowUserDashboard] = useState(false);
   const [currentUser, setCurrentUser] = useState<any>(null);
   const [showPDFUpload, setShowPDFUpload] = useState(false);
+
+  // Listen for PDF upload event from dashboard
+  useEffect(() => {
+    const handlePDFUpload = () => setShowPDFUpload(true);
+    window.addEventListener('openPDFUpload', handlePDFUpload);
+    return () => window.removeEventListener('openPDFUpload', handlePDFUpload);
+  }, []);
 
   // Form States
   const [studentForm, setStudentForm] = useState({
@@ -317,6 +326,13 @@ function App() {
                 {workerForm.cvFile ? `📄 ${workerForm.cvFile.name}` : '📄 Upload CV / Resume (PDF)'}
               </label>
             </div>
+            <div className="bg-green-50 border border-green-200 rounded-lg p-3 text-sm">
+              <p className="text-green-800 font-semibold mb-1">💡 Learning Resources Available:</p>
+              <p className="text-green-700 text-xs">
+                Use our AI chat widget to learn about Japanese elderly care, cultural practices, and caregiving vocabulary. 
+                All knowledge is based on official Japan Care Worker Guide and industry resources.
+              </p>
+            </div>
             <button onClick={handleWorkerSubmit} className="w-full py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 mt-2">Apply for Placement</button>
           </div>
         );
@@ -476,37 +492,52 @@ function App() {
             <div className="aspect-video bg-slate-900 rounded-lg overflow-hidden relative">
               <video 
                 controls 
-                autoPlay 
                 muted
-                loop
-                className="w-full h-full object-cover"
+                className="w-full h-full object-contain bg-slate-900"
                 poster="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80"
                 onError={(e) => {
-                  console.log('Video error:', e);
+                  console.error('Video error:', e);
+                  const target = e.target as HTMLVideoElement;
+                  if (target) {
+                    target.style.display = 'none';
+                    const errorDiv = target.nextElementSibling as HTMLElement;
+                    if (errorDiv) errorDiv.style.display = 'flex';
+                  }
+                }}
+                onLoadedData={(e) => {
+                  const target = e.target as HTMLVideoElement;
+                  if (target) {
+                    const errorDiv = target.nextElementSibling as HTMLElement;
+                    if (errorDiv) errorDiv.style.display = 'none';
+                  }
                 }}
               >
                 {/* Try local video first (if you add demo-video.mp4 to public folder) */}
                 <source src="/demo-video.mp4" type="video/mp4" />
                 {/* Fallback to sample videos */}
                 <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
-                <source src="https://www.learningcontainer.com/wp-content/uploads/2020/05/sample-mp4-file.mp4" type="video/mp4" />
-                {/* If all sources fail, show message */}
-                <div className="absolute inset-0 flex items-center justify-center text-white bg-slate-900">
-                  <div className="text-center p-8">
-                    <p className="text-lg mb-2">📹 Video Player Ready</p>
-                    <p className="text-sm text-slate-400 mb-4">
-                      Add your own video by placing <code className="bg-slate-800 px-2 py-1 rounded">demo-video.mp4</code> in the <code className="bg-slate-800 px-2 py-1 rounded">public</code> folder
-                    </p>
-                    <p className="text-xs text-slate-500">
-                      Currently using sample video. Check browser console if video doesn't load.
-                    </p>
-                  </div>
-                </div>
+                <source src="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
               </video>
-              {/* Play button overlay */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/50">
-                  <Play fill="white" className="text-white ml-1" size={24} />
+              {/* Error/Placeholder message - shown if video fails */}
+              <div className="absolute inset-0 flex items-center justify-center text-white bg-slate-900" style={{ display: 'none' }}>
+                <div className="text-center p-8">
+                  <p className="text-lg mb-2">📹 Video Player</p>
+                  <p className="text-sm text-slate-400 mb-4">
+                    Video is loading or unavailable. Add your own video by placing <code className="bg-slate-800 px-2 py-1 rounded">demo-video.mp4</code> in the <code className="bg-slate-800 px-2 py-1 rounded">public</code> folder
+                  </p>
+                  <button 
+                    onClick={() => {
+                      const video = document.querySelector('video');
+                      if (video) {
+                        video.load();
+                        video.play().catch(e => console.log('Play failed:', e));
+                      }
+                    }}
+                    className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-500"
+                  >
+                    Retry Video
+                  </button>
                 </div>
               </div>
             </div>
@@ -563,16 +594,26 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
-      <Header onOpenModal={(modal) => {
+      <Header 
+        onOpenModal={(modal) => {
           // Intercept login modal to show Admin option in footer or special handling
           if(modal === 'login' && isLoggedIn) {
-             if(currentUserEmail.includes('admin')) {
+             if(currentUser && currentUser.role === 'admin') {
                  setActiveModal('database-admin');
                  return;
              }
           }
           openModal(modal);
-      }} />
+        }}
+        onOpenPDFUpload={() => {
+          if (!isLoggedIn) {
+            alert('Please login first to upload PDFs');
+            openModal('login');
+          } else {
+            setShowPDFUpload(true);
+          }
+        }}
+      />
       
       <main>
         <Hero onOpenModal={openModal} />

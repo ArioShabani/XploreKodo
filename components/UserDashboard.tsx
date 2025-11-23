@@ -120,7 +120,13 @@ const UserDashboard: React.FC<UserDashboardProps> = ({ user, onClose, onLogout }
                     <div className="font-semibold text-slate-900">🎓 AR/VR Labs</div>
                     <div className="text-sm text-slate-500 mt-1">Practice with simulations</div>
                   </button>
-                  <button className="p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-400 hover:bg-blue-50 transition-colors text-left">
+                  <button 
+                    onClick={() => {
+                      // This will be handled by parent component
+                      window.dispatchEvent(new CustomEvent('openPDFUpload'));
+                    }}
+                    className="p-4 bg-white rounded-lg border border-slate-200 hover:border-blue-400 hover:bg-blue-50 transition-colors text-left"
+                  >
                     <div className="font-semibold text-slate-900">📄 Upload PDFs</div>
                     <div className="text-sm text-slate-500 mt-1">Add learning materials</div>
                   </button>

@@ -35,6 +35,13 @@
 - **Voice Interface**: Real-time voice conversations with TTS responses
 - **PDF Processing**: Upload and query Japanese learning PDFs
 - **Knowledge Base**: Searchable database of learning materials
+- **Japanese Elderly Care Knowledge**: Comprehensive guide to caring for Japanese elderly, including:
+  - Cultural practices and respect for elders
+  - Specified Skilled Worker system requirements
+  - Caregiving vocabulary and essential phrases
+  - Career progression paths
+  - Support systems for foreign caregivers
+  - Based on official Japan Care Worker Guide and industry resources
 - **Job Description Generator**: AI-generated job descriptions for employers
 
 ### 📊 **User Dashboard**
@@ -137,6 +144,12 @@ npm run preview
    - Speak naturally - AI responds with voice
 4. **File Uploads**: Click paperclip icon to upload images, PDFs, videos
 5. **TTS**: Enable text-to-speech to hear responses
+6. **Japanese Elderly Care**: Ask questions like:
+   - "How do I care for Japanese elderly?"
+   - "What is the Specified Skilled Worker system?"
+   - "What Japanese phrases do I need for caregiving?"
+   - "What cultural practices should I know?"
+   - "How can I become a certified care worker in Japan?"
 
 ### **AR Object Recognition**
 1. Navigate to "Technology" section

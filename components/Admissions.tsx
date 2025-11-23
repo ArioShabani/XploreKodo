@@ -53,12 +53,27 @@ const Admissions: React.FC<AdmissionsProps> = ({ onOpenModal }) => {
                 </li>
               ))}
             </ul>
-            <button 
-              onClick={() => onOpenModal('worker-apply')}
-              className="w-full py-3 border-2 border-green-600 text-green-600 rounded-lg font-bold hover:bg-green-600 hover:text-white transition-colors"
-            >
-              Apply for Placement
-            </button>
+            <div className="space-y-3">
+              <button 
+                onClick={() => onOpenModal('worker-apply')}
+                className="w-full py-3 border-2 border-green-600 text-green-600 rounded-lg font-bold hover:bg-green-600 hover:text-white transition-colors"
+              >
+                Apply for Placement
+              </button>
+              <a
+                href="https://www.google.com/search?q=How+to+take+care+of+Japanese+Elderly"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 text-center text-sm text-green-700 hover:text-green-800 font-medium underline flex items-center justify-center gap-2"
+              >
+                Learn About Elderly Care in Japan
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
           </div>
 
           {/* Column 3: Employers */}

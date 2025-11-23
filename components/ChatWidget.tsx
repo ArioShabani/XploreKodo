@@ -27,7 +27,7 @@ const ChatWidget: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'chat' | 'voice'>('chat');
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'model', text: 'Hello! I am the XploreKōdo AI Assistant. You can upload images, PDFs, or ask me anything about Japan!' }
+    { role: 'model', text: 'Hello! I am the XploreKōdo AI Assistant. I have access to Japanese learning materials including "Nihongo Sou Matome N3 - Bunpou" and "Minna No Nihongo Part 1". You can ask me about Japanese grammar, vocabulary, or upload your own PDFs!' }
   ]);
   const [inputText, setInputText] = useState('');
   const [isThinking, setIsThinking] = useState(false);
@@ -308,7 +308,7 @@ const ChatWidget: React.FC = () => {
       }
 
       // Use generateContent API directly
-      const systemInstruction = "You are an enthusiastic and helpful AI assistant for XploreKōdo, a platform helping Nepali students and workers prepare for Japan. Be concise and polite. If an image or file is provided, analyze it to help the user. For PDFs or documents, summarize the key points. You can help with Japanese language learning, job applications, and general questions about Japan." + 
+      const systemInstruction = "You are an enthusiastic and helpful AI assistant for XploreKōdo, a platform helping Nepali students and workers prepare for Japan. Be concise and polite. If an image or file is provided, analyze it to help the user. For PDFs or documents, summarize the key points. You can help with Japanese language learning, job applications, and general questions about Japan. You have access to comprehensive knowledge about Japanese elderly care, including cultural practices, vocabulary, career paths, and the Specified Skilled Worker system. Use this knowledge to help users understand how to care for Japanese elderly and succeed as caregivers in Japan." + 
         (knowledgeContext ? "\n\nUse the following context from uploaded learning materials when relevant:\n" + knowledgeContext : "");
 
       const response = await ai.models.generateContent({
