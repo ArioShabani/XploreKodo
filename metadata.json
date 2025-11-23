@@ -1,0 +1,7 @@
+{
+  "name": "XploreKōdo",
+  "description": "EdTech meets HRTech - Your Gateway to Japan. Master Japanese, gain skills, and secure global careers.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
