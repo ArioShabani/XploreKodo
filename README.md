@@ -150,6 +150,12 @@ npm run preview
    - "What Japanese phrases do I need for caregiving?"
    - "What cultural practices should I know?"
    - "How can I become a certified care worker in Japan?"
+6. **Japanese Elderly Care**: Ask questions like:
+   - "How do I care for Japanese elderly?"
+   - "What is the Specified Skilled Worker system?"
+   - "What Japanese phrases do I need for caregiving?"
+   - "What cultural practices should I know?"
+   - "How can I become a certified care worker in Japan?"
 
 ### **AR Object Recognition**
 1. Navigate to "Technology" section
@@ -192,24 +198,36 @@ npm run preview
 
 ```
 XploreKodo/
-├── components/          # React components
-│   ├── ChatWidget.tsx   # AI chat interface
-│   ├── ARVRShowcase.tsx # AR/VR features
-│   ├── UserDashboard.tsx # User dashboard
-│   ├── PDFUpload.tsx    # PDF upload modal
-│   └── ...
+├── components/                    # React components
+│   ├── ChatWidget.tsx            # AI chat interface with voice
+│   ├── ARVRShowcase.tsx          # AR/VR features showcase
+│   ├── ARObjectRecognition.tsx   # Camera-based AR object recognition
+│   ├── VirtualClassroom.tsx     # Multi-user virtual classroom
+│   ├── ARVRSimulation.tsx       # Interactive 3D simulations
+│   ├── UserDashboard.tsx        # User dashboard and profile
+│   ├── PDFUpload.tsx            # PDF upload modal
+│   ├── DatabaseView.tsx         # Admin database dashboard
+│   └── ...                      # Other UI components
 ├── lib/
-│   ├── ai.ts           # Gemini AI integration
-│   ├── database.ts     # Database operations
-│   └── knowledgeBase.ts # Knowledge base init
+│   ├── ai.ts                    # Gemini AI integration
+│   ├── database.ts              # LocalStorage database with full CRUD
+│   ├── knowledgeBase.ts         # Japanese learning knowledge base
+│   ├── loadDefaultPDFs.ts       # Auto-load default PDFs on startup
+│   └── japaneseElderlyCareKnowledge.ts # Elderly care knowledge base
 ├── utils/
-│   ├── pdf.ts          # PDF processing
-│   ├── audio.ts        # Audio utilities
-│   └── file.ts         # File handling
-├── public/             # Static assets
-├── App.tsx             # Main app component
-├── index.tsx           # Entry point
-└── vite.config.ts      # Vite configuration
+│   ├── pdf.ts                   # PDF processing with AI
+│   ├── audio.ts                 # Audio utilities for voice features
+│   └── file.ts                  # File handling utilities
+├── public/                       # Static assets
+│   ├── default-japanese-learning-1.pdf  # Nihongo Sou Matome N3
+│   ├── default-japanese-learning-2.pdf  # Minna No Nihongo Part 1
+│   └── VIDEO_README.md          # Video upload guide
+├── App.tsx                       # Main app component
+├── index.tsx                     # Entry point
+├── constants.tsx                 # App constants and data
+├── types.ts                      # TypeScript type definitions
+├── UPLOAD_PDFS_GUIDE.md         # PDF upload instructions
+└── vite.config.ts               # Vite configuration
 ```
 
 ## 🔧 Configuration
@@ -229,6 +247,53 @@ The app uses localStorage for data persistence. All data is stored locally in th
 
 **Note**: Data is browser-specific and not synced across devices. Future versions will include cloud sync.
 
+## 📚 Default Learning Materials
+
+The app includes two default Japanese learning PDFs that are automatically loaded:
+
+1. **Nihongo Sou Matome N3 - Bunpou** (Grammar)
+   - Located in `public/default-japanese-learning-1.pdf`
+   - Automatically processed and added to knowledge base on app start
+   - Accessible through chat and voice interface
+
+2. **Minna No Nihongo Part 1**
+   - Located in `public/default-japanese-learning-2.pdf`
+   - Automatically processed and added to knowledge base on app start
+   - Accessible through chat and voice interface
+
+These PDFs are processed on app initialization and their content is available for questions in the chat widget.
+
+## 🏥 Japanese Elderly Care Resources
+
+The app includes comprehensive knowledge about Japanese elderly care based on official and academic sources:
+
+### **Knowledge Base Includes:**
+- **Specified Skilled Worker System**: Complete guide to working as a caregiver in Japan
+- **Cultural Practices**: Understanding Japanese respect for elders (敬老 - keirou) and cultural sensitivity
+- **Caregiving Vocabulary**: Essential Japanese phrases and terms for caregiving
+- **Career Paths**: From SSW to certified care worker progression
+- **Support Systems**: Resources available for foreign caregivers
+- **Official Resources**: Content from [Japan Care Worker Guide](https://japancwg.com/) (Official MHLW program)
+
+### **How to Access:**
+1. **Chat Widget**: Ask questions about elderly care, culture, or career paths
+2. **Worker Placement Section**: Click "Learn About Elderly Care in Japan" link
+3. **Voice Interface**: Speak questions about caregiving in Japanese or English
+
+### **Example Questions:**
+- "How do I care for Japanese elderly?"
+- "What is the Specified Skilled Worker system?"
+- "What Japanese phrases do I need for caregiving?"
+- "What cultural practices should I know when working with Japanese elderly?"
+- "How can I become a certified care worker in Japan?"
+- "What support is available for foreign caregivers?"
+
+### **Sources:**
+- [Japan Care Worker Guide](https://japancwg.com/) - Official Ministry of Health, Labour and Welfare program
+- Academic research on Japanese social care system
+- Cultural research on elderly treatment in Japan
+- Industry best practices and comprehensive guides
+
 ## 🎯 Current Limitations (Preliminary Version)
 
 - **PDF Processing**: Uses AI for extraction - may have limitations with complex PDFs
@@ -238,6 +303,40 @@ The app uses localStorage for data persistence. All data is stored locally in th
 - **Authentication**: Simplified demo authentication - not production-ready
 - **File Uploads**: Limited to 50MB per file
 - **Video Features**: Sample videos - custom videos need to be added to `public/` folder
+- **Default PDFs**: Automatically loaded on app start - may take a few seconds to process
+- **Default PDFs**: Automatically loaded on app start - may take a few seconds to process
+
+## 📚 Default Learning Materials
+
+The app includes two default Japanese learning PDFs that are automatically loaded:
+
+1. **Nihongo Sou Matome N3 - Bunpou** (Grammar)
+   - Located in `public/default-japanese-learning-1.pdf`
+   - Automatically processed and added to knowledge base
+   - Accessible through chat and voice interface
+
+2. **Minna No Nihongo Part 1**
+   - Located in `public/default-japanese-learning-2.pdf`
+   - Automatically processed and added to knowledge base
+   - Accessible through chat and voice interface
+
+These PDFs are processed on app initialization and their content is available for questions in the chat widget.
+
+## 🏥 Japanese Elderly Care Resources
+
+The app includes comprehensive knowledge about Japanese elderly care:
+
+- **Specified Skilled Worker System**: Complete guide to working as a caregiver in Japan
+- **Cultural Practices**: Understanding Japanese respect for elders and cultural sensitivity
+- **Caregiving Vocabulary**: Essential Japanese phrases and terms for caregiving
+- **Career Paths**: From SSW to certified care worker progression
+- **Support Systems**: Resources available for foreign caregivers
+- **Official Resources**: Content from Japan Care Worker Guide (japancwg.com)
+
+Access this knowledge through:
+- Chat widget (text or voice)
+- "Learn About Elderly Care in Japan" link in Worker Placement section
+- Direct questions about caregiving, culture, or career paths
 
 ## 🚧 Future Enhancements
 
